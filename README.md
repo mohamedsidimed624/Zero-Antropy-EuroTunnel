@@ -55,7 +55,8 @@ crossing, passengers lose connectivity. The challenge is to design a travel comp
 | PWA             | `vite-plugin-pwa` 2 (Workbox `generateSW`) + `workbox-window` |
 | Icon generation | `@vite-pwa/assets-generator` (dev only)                     |
 | Code quality    | ESLint 10 + `typescript-eslint` (type-aware) + React Hooks / React Refresh plugins |
-| CI              | GitHub Actions: lint + type-check + build on every PR       |
+| Tests           | Vitest, Testing Library, jsdom                              |
+| CI              | GitHub Actions: lint + tests + type-check + build on every PR |
 
 > **Why TypeScript 6.0 and not 7?** `typescript-eslint` supports TypeScript up to 6.0.x. Stay on
 > `~6.0.3` until `typescript-eslint` supports 7.
@@ -125,7 +126,7 @@ run on HTTPS or on `localhost`.
 │   │   ├── language/        LanguageProvider, useLanguage, FR/EN dictionaries
 │   │   └── family-game/     FamilyGame (placeholder) + route adapter
 │   ├── hooks/               Generic hooks (usePersistentState)
-│   ├── services/            Non-React services (storage); IndexedDB goes here
+│   ├── services/            Non-React services (storage)
 │   ├── contexts/            App-wide contexts not tied to a feature (theme)
 │   ├── types/               Shared contracts (see section 8)
 │   ├── constants/           Routes, storage keys, brand title
@@ -366,7 +367,7 @@ chore(pwa): precache game sounds
 
 1. Push your branch and open a PR **into `main`**. The template appears automatically.
 2. Fill in every section, especially **Testing performed** and **Potential integration risks**.
-3. CI runs `npm ci`, `npm run lint` and `npm run build`. It must be green.
+3. CI runs `npm ci`, `npm run lint`, `npm test` and `npm run build`. It must be green.
 4. Request a review from at least one teammate (both if you touched a shared file or a contract).
 5. Fix the review comments, then merge with **"Create a merge commit"** (not squash: see
    section 9). Tell the team so they merge `main` into their branch.
@@ -393,17 +394,17 @@ How to use the network status hook and test the offline module: [`docs/offline/`
 | What | Strategy | Why |
 | ---- | -------- | --- |
 | App shell: `index.html`, JS/CSS chunks, icons, manifest, files imported from `src/assets` | **Precache** at install, versioned by content hash, old versions removed | The whole app must open in the tunnel |
-| `public/games/**` (json, png, jpg, svg, webp, woff2) | **Precache** | The game must work offline even if it was never opened online |
-| `public/images/**` (same origin) | **Runtime CacheFirst** (`getlink-images`, 60 entries, 30 days) | Large images are only stored once viewed |
-| Any other request, including external APIs | **Not cached** | No implicit caching of third-party data |
+| `public/games/**` (images, json, fonts, sounds) | **Precache** | The game must work offline even if it was never opened online |
+| `public/images/**` (same origin) | **Stale While Revalidate** (`getlink-images`, 60 entries, 30 days, images only) | Stored once viewed, refreshed in the background |
+| Any other request, including APIs and external sites | **Not cached** | No implicit caching of third-party data |
 
-Things to know:
+Things to know (full rules: [`docs/offline/cache-strategy.md`](docs/offline/cache-strategy.md)):
 
-- Precached file types are listed in `workbox.globPatterns`. To precache another type (e.g.
-  `mp3` game sounds), add its extension there.
-- Workbox skips files over **2 MiB** (with a build warning). Compress assets, or raise
-  `maximumFileSizeToCacheInBytes` after discussing it with Dev 1.
-- Caching an external API needs an explicit runtime strategy (`NetworkFirst` with a timeout,
+- Precached file types are listed in `workbox.globPatterns`.
+- The build **fails** above **2 MiB** for one precached file or **5 MiB** for the whole precache.
+- Game sounds: play them with the **Web Audio API**; `<audio>` cannot seek in a precached file.
+- A missing file under `/images/` or `/games/` is a 404, never `index.html`.
+- Caching an API needs an explicit runtime strategy (`NetworkFirst` with a timeout,
   expiration, `cacheableResponse`) added by PR and reviewed by Dev 1.
 - `navigator.onLine === true` does not guarantee internet access. If a feature needs certainty,
   Dev 1 will add a reachability check to `@/features/offline`.
@@ -442,6 +443,8 @@ Lighthouse (DevTools → Lighthouse) gives an extra check of the PWA criteria an
   the service worker activates, and the app opens offline, both with DevTools offline emulation
   and with the preview server stopped (direct deep links and lazy-loaded pages included).
 - The update flow was verified later (M2, see [`docs/offline/testing.md`](docs/offline/testing.md)).
+- **Latest validation:** [`docs/offline/final-validation.md`](docs/offline/final-validation.md)
+  (Chrome and Edge). The five crossing events and the family game are **not implemented** yet.
 - **Not yet tested:** installation on a real phone, Safari/iOS and Firefox.
 
 ### Known issue
@@ -455,12 +458,11 @@ for a `vite-plugin-pwa` / `workbox-build` update.
 
 **Dev 1 — Offline & Architecture**
 - Run the full offline checklist on a real phone (Android Chrome, iOS Safari) and Firefox.
-- IndexedDB service (in `src/services`) if any feature stores more than small preferences
-  (e.g. game progress, crossing state).
 - Decide whether a reachability check is needed on top of `navigator.onLine`.
-- Precache the event and game assets once they exist; check sizes.
+- Re-test caching with the real event and game assets once they exist (sizes, sound formats).
 - Set up branch protection and invite collaborators (section 9).
-- Add `npm test` to the CI workflow (it currently runs lint and build only).
+- IndexedDB was evaluated and is not needed today
+  ([why](docs/offline/architecture.md#local-data-storage)).
 
 **Dev 2 — UI/UX & Traversal**
 - Traversal page: timeline of the crossing.
@@ -473,5 +475,6 @@ for a `vite-plugin-pwa` / `workbox-build` update.
 **Dev 3 — Mini-game & Integration**
 - Bilingual quiz or train game in `src/features/family-game` (keep `FamilyGameProps`).
 - Game content in `data/`, assets in `public/games/` (precached automatically).
-- Score and local state, persisted with `usePersistentState` or the IndexedDB service.
+- Score and local state, persisted with `usePersistentState`
+  ([example](docs/offline/architecture.md#saving-game-progress-developer-3)).
 - Integration testing across the three features, including offline (`tests/offline-checklist.md`).

@@ -1,7 +1,7 @@
 # PWA and service worker
 
 How the app installs, starts offline and updates. Owner: Developer 1.
-Caching choices per resource type are the subject of M3 (`cache-strategy.md`).
+Caching choices per resource type: [cache-strategy.md](cache-strategy.md).
 
 ## Pieces
 
@@ -64,12 +64,14 @@ and icons (64, 192, 512, maskable 512). The browser shows its own install button
 
 - Clicking **Update** reloads **every open tab** that shows the offer. Persist anything that must
   survive a reload (for example a game score).
-- Files in `public/games/` are precached if their extension is listed in
-  `workbox.globPatterns`. Ask Developer 1 before adding sounds or videos.
+- Game assets and sounds: read [cache-strategy.md](cache-strategy.md) (formats, size limits,
+  Web Audio). Ask Developer 1 before adding videos.
 
 ## Limitations
 
-- The first visit needs a network, long enough to reach the "ready to work offline" message.
+- The first visit needs a network, long enough to reach the "ready to work offline" message
+  (about 30 s when each request takes 1.5 s). If it is cut earlier, pages not yet opened show an
+  error screen until the next visit with a network.
 - A forced reload (Ctrl+Shift+R) bypasses the service worker; offline it fails until a normal reload.
 - Browsers may delete cached data (storage pressure, "clear browsing data", long inactivity).
 - Not tested yet: real installation on a device, iOS Safari, Firefox, a deployed HTTPS host.

@@ -20,8 +20,11 @@ Coverage:
   cleanup, header pill, detail panel, French and English.
 - M2: when updates are checked and cleanup of those triggers, activation then reload, the toast
   messages and buttons.
+- M4: storage helper and `usePersistentState`: invalid or corrupted values, blocked or full
+  storage, data that cannot be read is not erased.
 
-The service worker itself cannot run in jsdom: use the manual test below.
+The service worker itself cannot run in jsdom: use the manual tests below. CI runs `npm test` on
+every pull request.
 
 ## Manual test: network status (M1)
 
@@ -64,13 +67,74 @@ npm run preview      # http://localhost:4173
 
 Undo the text change afterwards.
 
+## Manual test: caching (M3)
+
+The project has no image or sound yet, so add temporary ones (Windows paths shown):
+
+```bash
+mkdir -p public/games public/images
+cp public/icons/pwa-192x192.png public/images/test.png
+cp "C:/Windows/Media/chimes.wav" public/games/test.wav
+npm run build
+npm run preview      # new browser profile, or "Clear site data"
+```
+
+Wait for "ready to work offline", then in DevTools → Console:
+
+```js
+// 1. A viewed image
+const img = new Image(); img.src = '/images/test.png'; document.body.append(img);
+// 2. A missing file: expected 404
+(await fetch('/images/nope.png')).status
+```
+
+DevTools → Application → Cache storage: `getlink-images` holds `test.png` only; the precache lists
+`games/test.wav`. Then Network → **Offline**, stop the server and reload:
+
+```js
+// 3. The viewed image still loads
+const again = new Image(); again.src = '/images/test.png'; document.body.append(again);
+// 4. The sound plays, from the middle
+const ctx = new AudioContext();
+const buffer = await ctx.decodeAudioData(await (await fetch('/games/test.wav')).arrayBuffer());
+const source = ctx.createBufferSource(); source.buffer = buffer; source.connect(ctx.destination);
+source.start(0, buffer.duration / 2);
+// 5. Expected: TypeError (not cached)
+await fetch('/api/anything')
+```
+
+**Delete `public/images/test.png` and `public/games/test.wav` afterwards** (do not commit them).
+
 ## Results
+
+The latest full run, with the PASS / FAIL / NOT TESTED table, is
+[final-validation.md](final-validation.md). Earlier runs are kept below.
 
 | Date | Branch | Check | Result |
 | ---- | ------ | ----- | ------ |
 | 2026-12-03 | `feature/offline` (uncommitted) | `npm test` | 15 / 15 passed |
 | 2026-12-03 | same | `npm run lint`, `typecheck`, `build` | passed |
 | 2026-12-03 | same | Steps 1–5, automated in headless Edge 158 with emulated offline | 6 / 6 checks passed, no console errors |
+
+### M3, 2026-12-03, headless Edge 158, production build with temporary files
+
+Two servers: `vite preview`, and a test server imitating an unhelpful host (`index.html` for any
+missing file, `max-age=3600` on images, a fake `/api/` route).
+
+| Check | Result |
+| ----- | ------ |
+| Missing `/images/` and `/games/` files are 404 (preview, dev, and through the worker) | pass |
+| Game sound, data and sprite offline without opening the game; Web Audio playback and seeking | pass |
+| Viewed image offline; unseen image broken; missing or query-string game file errors | pass |
+| HTML answer for a missing file never stored; image displayed once added | pass |
+| Changed image: new copy on the next view (`no-cache`) or after reopening (`max-age`) | pass |
+| API and other-origin requests absent from every cache and failing offline | pass |
+| 60-entry limit; 30-day expiry; purge when the storage quota is exceeded (simulated) | pass |
+| Build fails above 2 MiB per file or 5 MiB total; `public/images` does not count | pass |
+| M2 suite (11 checks + two-tab observation) and M1 suite (6 checks) re-run | pass |
+
+**Not tested:** real game assets (none exist yet), MP3 and OGG decoding (WAV only), Safari / iOS,
+Firefox, a deployed host, a physical phone.
 
 ### M2, 2026-12-03, headless Edge 158 on the production build served by `vite preview`
 
