@@ -1,0 +1,44 @@
+import { createBrowserRouter } from 'react-router';
+
+import { AppLayout } from '@/components/layout';
+import { PageLoader } from '@/components/shared';
+import { ROUTES } from '@/constants';
+
+import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { RouteErrorPage } from './pages/RouteErrorPage';
+
+// Shared file: adding a route is a one-line change, coordinate it in your PR description.
+// Feature pages are lazy-loaded so each feature ships in its own chunk.
+export const router = createBrowserRouter([
+  {
+    path: ROUTES.home,
+    Component: AppLayout,
+    // Last-resort boundary if the layout itself fails.
+    ErrorBoundary: RouteErrorPage,
+    // Shown while a lazy page is loaded on the very first visit (e.g. opening /traversal directly).
+    HydrateFallback: PageLoader,
+    children: [
+      {
+        // Page errors are rendered inside the layout, so the header stays usable.
+        ErrorBoundary: RouteErrorPage,
+        children: [
+          { index: true, Component: HomePage },
+          {
+            path: ROUTES.traversal,
+            lazy: {
+              Component: async () => (await import('@/features/traversal')).TraversalPage,
+            },
+          },
+          {
+            path: ROUTES.familyBreak,
+            lazy: {
+              Component: async () => (await import('@/features/family-game')).FamilyGamePage,
+            },
+          },
+          { path: '*', Component: NotFoundPage },
+        ],
+      },
+    ],
+  },
+]);
