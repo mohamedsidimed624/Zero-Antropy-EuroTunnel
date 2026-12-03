@@ -1,8 +1,11 @@
 import { CircleCheck, RefreshCw, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
 import { Button, Card } from '@/components/ui';
 import { useLanguage } from '@/features/language';
+
+import { activateUpdate, watchForUpdates } from '../services/serviceWorkerUpdates';
 
 /**
  * Registers the service worker and tells the user when:
@@ -13,15 +16,24 @@ import { useLanguage } from '@/features/language';
  */
 export function PwaStatusToast() {
   const { t } = useLanguage();
+  const [registration, setRegistration] = useState<ServiceWorkerRegistration>();
   const {
     offlineReady: [offlineReady, setOfflineReady],
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
   } = useRegisterSW({
+    onRegisteredSW(_scriptUrl, swRegistration) {
+      setRegistration(swRegistration);
+    },
     onRegisterError(error: unknown) {
       console.error('[pwa] Service worker registration failed', error);
     },
   });
+
+  useEffect(
+    () => (registration ? watchForUpdates(registration) : undefined),
+    [registration],
+  );
 
   if (!offlineReady && !needRefresh) return null;
 
@@ -44,7 +56,7 @@ export function PwaStatusToast() {
           {needRefresh ? t('pwa.updateAvailable') : t('pwa.offlineReady')}
         </p>
         {needRefresh && (
-          <Button size="sm" onClick={() => void updateServiceWorker(true)}>
+          <Button size="sm" onClick={() => activateUpdate(registration, updateServiceWorker)}>
             {t('pwa.reload')}
           </Button>
         )}

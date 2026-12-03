@@ -25,6 +25,7 @@ Use Chrome or Edge. For a clean run, open a private window (no old service worke
 
 DevTools → Network → throttling: **Offline**. Then:
 
+- [ ] **Before any reload**, open *Crossing* and *Family break* from the menu: both open.
 - [ ] Reload: the app opens, and the status pill says **Offline**.
 - [ ] Open `/traversal` and `/family-break` directly in the address bar: both open.
 - [ ] Navigate with the header links: every page opens, no blank screen.
@@ -41,6 +42,7 @@ DevTools → Network → throttling: **Offline**. Then:
 - [ ] Change a visible text, run `npm run build`, restart `npm run preview`.
 - [ ] Reload the open tab: a toast says **"A new version is available."**
 - [ ] Click **Update**: the page reloads with the new text.
+- [ ] Same test in a tab that was **never reloaded** since its first visit: **Update** reloads it too.
 
 ## 6. Installability
 
@@ -52,3 +54,4 @@ DevTools → Network → throttling: **Offline**. Then:
 | Date       | Commit / branch | Browser   | Result |
 | ---------- | --------------- | --------- | ------ |
 | 2026-12-03 | initial setup   | Edge (Chromium), headless | Sections 2–4 automated and passing; 5–6 not yet run |
+| 2026-12-03 | M2, `feature/offline` | Edge 158, headless | Sections 2–5 automated and passing; section 6: manifest checks only |

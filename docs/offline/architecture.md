@@ -17,14 +17,14 @@ one place to test.
 | # | Deliverable | State |
 | - | ----------- | ----- |
 | M1 | Network status manager | Done, see [network-status.md](network-status.md) |
-| M2 | PWA and service worker | Configured in the initial setup; **not yet validated** (update flow, installation untested) |
-| M3 | Resource caching | Configured in the initial setup; **not yet validated** |
+| M2 | PWA and service worker | Done, see [pwa.md](pwa.md). Installation on a real device still to try |
+| M3 | Resource caching | Precache verified in M2; per-resource strategy and `public/images` **not yet validated** |
 | M4 | Local data storage | `localStorage` helper only; IndexedDB not evaluated |
 | M5 | Resilience testing | Manual checklist in [`tests/offline-checklist.md`](../../tests/offline-checklist.md); partly run |
 | M6 | Integration and documentation | Not started |
 
-PWA and caching documents (`pwa.md`, `cache-strategy.md`) will be written with M2 and M3.
-Until then, see section 12 of the [README](../../README.md).
+The caching document (`cache-strategy.md`) will be written with M3. Until then, see section 12 of
+the [README](../../README.md).
 
 ## Decisions
 

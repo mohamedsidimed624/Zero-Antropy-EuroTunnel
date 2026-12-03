@@ -54,6 +54,9 @@ export default defineConfig({
         // Never answer API-like routes with the app shell.
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
+        // Control the page of the very first visit as soon as the worker is installed. Without this,
+        // lazy pages opened offline before any reload fail to load. Does not skip the update prompt.
+        clientsClaim: true,
         // RUNTIME CACHING: explicit, same-origin only. External requests are never cached;
         // adding a strategy for them must go through a PR reviewed by the Offline owner.
         runtimeCaching: [
