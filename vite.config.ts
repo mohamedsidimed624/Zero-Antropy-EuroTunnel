@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { fileURLToPath, URL } from 'node:url';
 
 import tailwindcss from '@tailwindcss/vite';
@@ -75,5 +76,14 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
+  },
+  // Unit tests (`npm test`) live next to the code they cover. Ignored by dev and build.
+  test: {
+    include: ['src/**/*.test.{ts,tsx}'],
+    environment: 'jsdom',
+    // Lets Testing Library unmount rendered components after every test.
+    globals: true,
+    // Undo spies (e.g. on navigator.onLine) between tests.
+    restoreMocks: true,
   },
 });

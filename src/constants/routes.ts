@@ -3,6 +3,7 @@ export const ROUTES = {
   home: '/',
   traversal: '/traversal',
   familyBreak: '/family-break',
+  networkStatus: '/network-status',
 } as const;
 
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];

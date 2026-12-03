@@ -84,6 +84,7 @@ IntelliSense, EditorConfig).
 | `npm run lint`                | ESLint on the whole project                                          |
 | `npm run lint:fix`            | ESLint with automatic fixes                                          |
 | `npm run typecheck`           | TypeScript check only (`tsc -b`)                                     |
+| `npm test`                    | Unit tests (Vitest); `npm run test:watch` re-runs them on change      |
 | `npm run build`               | Type-check + production build in `dist/` (generates the service worker) |
 | `npm run preview`             | Serves `dist/` on http://localhost:4173, the way to test the PWA     |
 | `npm run generate-pwa-assets` | Regenerates the PWA icons from `public/icons/logo.svg`               |
@@ -131,7 +132,9 @@ run on HTTPS or on `localhost`.
 │   ├── assets/              Images/fonts imported from code (bundled and hashed)
 │   ├── styles/index.css     Tailwind entry, brand palette and theme tokens
 │   └── main.tsx             Entry point
-├── tests/                   Test plans (offline checklist); automated tests later
+├── tests/                   Manual test plans (offline checklist); unit tests live next to the code
+├── docs/offline/            Offline module documentation — Dev 1
+├── scripts/                 Small tooling scripts (test launcher)
 ├── .github/                 PR template, issue templates, CI workflow
 ├── vite.config.ts           Vite + PWA configuration (SHARED)
 ├── pwa-assets.config.ts     Icon generation settings
@@ -370,6 +373,8 @@ chore(pwa): precache game sounds
 
 ## 12. PWA and offline behaviour
 
+How to use the network status hook and test the offline module: [`docs/offline/`](docs/offline/).
+
 ### What is configured
 
 - **Web app manifest** (`vite.config.ts`): name, short name, colours, `standalone` display, icons
@@ -454,7 +459,7 @@ for a `vite-plugin-pwa` / `workbox-build` update.
 - Decide whether a reachability check is needed on top of `navigator.onLine`.
 - Precache the event and game assets once they exist; check sizes.
 - Set up branch protection and invite collaborators (section 9).
-- Optional: add Vitest for unit tests of services and hooks.
+- Add `npm test` to the CI workflow (it currently runs lint and build only).
 
 **Dev 2 — UI/UX & Traversal**
 - Traversal page: timeline of the crossing.

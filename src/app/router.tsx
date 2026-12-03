@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router';
 import { AppLayout } from '@/components/layout';
 import { PageLoader } from '@/components/shared';
 import { ROUTES } from '@/constants';
+import { NetworkStatusPage } from '@/features/offline';
 
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -36,6 +37,8 @@ export const router = createBrowserRouter([
               Component: async () => (await import('@/features/family-game')).FamilyGamePage,
             },
           },
+          // Not lazy: the offline feature is already in the main bundle (used by the layout).
+          { path: ROUTES.networkStatus, Component: NetworkStatusPage },
           { path: '*', Component: NotFoundPage },
         ],
       },
