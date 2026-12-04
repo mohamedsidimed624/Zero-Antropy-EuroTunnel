@@ -1,14 +1,14 @@
 import { TrainFront } from 'lucide-react';
 
 import { ThemeToggle } from '@/components/shared';
-import { APP_TITLE, MUSEUM_INTEGRATION } from '@/constants';
+import { MUSEUM_INTEGRATION } from '@/constants';
 import { LanguageSwitcher, useLanguage } from '@/features/language';
 import { NetworkStatusIndicator } from '@/features/offline';
 
 import { MuseumReturn } from './MuseumReturn';
 import { TunnelScene } from './TunnelScene';
 
-/** The gate of the Getlink module: where we are, what it is, and the way back to the museum. */
+/** The gate of the Getlink module: the title, its subtitle and the way back to the museum. */
 export function EntryHero() {
   const { t } = useLanguage();
 
@@ -19,7 +19,6 @@ export function EntryHero() {
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-8">
         <MuseumReturn />
-        <p className="text-xs text-slate-300">{t('home.module')}</p>
         {/* Without the Getlink header, its controls stay available here. */}
         {MUSEUM_INTEGRATION.hideHeader && (
           <div
@@ -36,18 +35,14 @@ export function EntryHero() {
 
       <TunnelScene className="pointer-events-none absolute top-16 -right-20 -z-10 w-[24rem] opacity-30 sm:w-[28rem] lg:top-[4.5rem] lg:right-8 lg:w-[25rem] lg:opacity-100" />
 
-      <div className="home-rise px-5 py-10 sm:px-8 lg:max-w-[36rem] lg:py-14 lg:pl-12">
-        <p className="text-xs font-semibold tracking-[0.22em] text-sky-300 uppercase">
-          {t('home.eyebrow')}
-        </p>
-        <p className="mt-5 text-sm font-bold tracking-[0.25em]">{APP_TITLE}</p>
+      <div className="home-rise flex flex-col justify-center px-5 py-12 sm:px-8 lg:min-h-[25rem] lg:max-w-[36rem] lg:pl-12">
         <h1
           id="home-title"
-          className="mt-3 text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl"
+          className="text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl"
         >
           {t('app.subtitle')}
         </h1>
-        <p className="mt-4 max-w-md text-slate-300 sm:text-lg">{t('home.description')}</p>
+        <p className="mt-6 max-w-lg text-lg text-sky-100 sm:text-xl">{t('home.subtitle')}</p>
       </div>
 
       <div className="border-t border-white/10 bg-black/25 px-5 py-4 sm:px-8 lg:px-12">
@@ -61,7 +56,6 @@ export function EntryHero() {
           </div>
           <span className="size-3 shrink-0 rounded-full border-2 border-sky-300" />
         </div>
-        <p className="mt-2 text-center text-sm text-slate-300">{t('home.route')}</p>
       </div>
     </section>
   );
