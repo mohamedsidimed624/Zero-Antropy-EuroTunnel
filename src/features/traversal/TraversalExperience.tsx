@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import { useTheme } from '@/contexts/theme';
 
 import type { TunnelActivity } from './activities';
@@ -17,8 +15,6 @@ export interface TraversalExperienceProps {
   /** Jeux et quiz proposés dès l'entrée dans le tunnel. */
   activities?: TunnelActivity[];
   onActivitySelect?: (activity: TunnelActivity) => void;
-  /** Contenu de la pause familiale (le mini-jeu). `close` referme le panneau. */
-  familyBreak?: (close: () => void) => ReactNode;
   showControls?: boolean;
 }
 

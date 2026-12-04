@@ -11,7 +11,6 @@ export * from './components/CrossingMap';
 export * from './components/EventLog';
 export * from './components/EventToast';
 export * from './components/ActivityPicker';
-export * from './components/FamilyBreakPanel';
 export * from './components/LivePanel';
 export * from './components/SimulationControls';
 export * from './components/StatusPanel';
