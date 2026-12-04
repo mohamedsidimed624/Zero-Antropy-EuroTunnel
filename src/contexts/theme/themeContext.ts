@@ -6,6 +6,9 @@ export interface ThemeContextValue {
   theme: Theme;
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
+  /** true while something imposes the theme (the train is in the tunnel): no manual toggle. */
+  locked: boolean;
+  setLocked: (locked: boolean) => void;
 }
 
 export const DEFAULT_THEME: Theme = 'dark';

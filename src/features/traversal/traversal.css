@@ -1,0 +1,151 @@
+/*
+ * Thèmes et animations de la traversée. Importé par TraversalExperience.
+ * data-theme suit le thème de l'application : sombre = 'tunnel', clair = 'day'.
+ *
+ * Les couleurs sont des variables CSS, utilisées dans les classes Tailwind
+ * via des valeurs arbitraires : bg-[var(--tr-surface)], text-[color:var(--tr-text)]...
+ * Aucune modification de la config Tailwind n'est nécessaire (v3 ou v4).
+ */
+
+.tr-root {
+  --tr-bg: #f6f4f1;
+  --tr-bg-glow: rgba(91, 75, 255, 0.1);
+  --tr-surface: #ffffff;
+  --tr-surface-2: #f8f6fb;
+  --tr-border: #e6e3ef;
+  --tr-text: #0e0e1a;
+  --tr-muted: #5d6075;
+  --tr-accent: #5b4bff;
+  --tr-accent-contrast: #ffffff;
+  --tr-accent-soft: rgba(91, 75, 255, 0.1);
+  --tr-success: #12946b;
+  --tr-warning: #c2620a;
+  --tr-danger: #ff4f8b;
+  --tr-sea: #8fd3ff;
+  --tr-sea-2: #4c9fe0;
+  --tr-land-fr: #e3ecd6;
+  --tr-land-uk: #f1ede6;
+  --tr-tunnel: #5b4bff;
+  --tr-shadow: 0 1px 2px rgba(14, 14, 26, 0.05), 0 8px 24px rgba(60, 50, 120, 0.08);
+
+  background:
+    radial-gradient(1200px 500px at 10% -10%, var(--tr-bg-glow), transparent 60%),
+    var(--tr-bg);
+  color: var(--tr-text);
+  transition:
+    background-color 0.8s ease,
+    color 0.8s ease;
+}
+
+/* Mode tunnel : sombre, éclairage cyan. */
+.tr-root[data-theme='tunnel'] {
+  --tr-bg: #05040b;
+  --tr-bg-glow: rgba(79, 227, 255, 0.08);
+  --tr-surface: #110f22;
+  --tr-surface-2: #1a1733;
+  --tr-border: #2a2650;
+  --tr-text: #f2f1ff;
+  --tr-muted: #a09dc2;
+  --tr-accent: #4fe3ff;
+  --tr-accent-contrast: #031219;
+  --tr-accent-soft: rgba(79, 227, 255, 0.13);
+  --tr-success: #4ade80;
+  --tr-warning: #fbbf24;
+  --tr-danger: #ff4fd8;
+  --tr-sea: #0d1d3f;
+  --tr-sea-2: #070e24;
+  --tr-land-fr: #15132a;
+  --tr-land-uk: #1c1a36;
+  --tr-tunnel: #4fe3ff;
+  --tr-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Le mini-jeu embarqué garde ses propres transitions. */
+.tr-root,
+.tr-root *:not(.family-game, .family-game *) {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow;
+  transition-duration: 0.6s;
+  transition-timing-function: ease;
+}
+
+/* ——— Remous : tremblement ——— */
+@keyframes tr-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  10% { transform: translate(-3px, 1px) rotate(-0.4deg); }
+  20% { transform: translate(3px, -1px) rotate(0.4deg); }
+  30% { transform: translate(-4px, 0) rotate(-0.3deg); }
+  40% { transform: translate(4px, 1px) rotate(0.3deg); }
+  50% { transform: translate(-2px, -1px) rotate(-0.2deg); }
+  60% { transform: translate(2px, 1px) rotate(0.2deg); }
+  80% { transform: translate(-1px, 0) rotate(0); }
+}
+.tr-shake {
+  animation: tr-shake 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ——— Entrée / sortie du tunnel ——— */
+@keyframes tr-tunnel-in {
+  0% { clip-path: circle(0% at 0% 50%); opacity: 1; }
+  60% { clip-path: circle(150% at 0% 50%); opacity: 1; }
+  100% { clip-path: circle(150% at 0% 50%); opacity: 0; }
+}
+/* Sortie : simple lueur légère (jamais un écran blanc). */
+@keyframes tr-tunnel-out {
+  0% { opacity: 0; }
+  40% { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+.tr-tunnel-in {
+  /* Voile sombre semi-transparent : on continue de voir le train pendant l'entrée. */
+  background: radial-gradient(circle at 20% 50%, rgba(26, 23, 51, 0.35) 0%, rgba(5, 4, 11, 0.6) 70%);
+  animation: tr-tunnel-in 1.1s ease-in-out forwards;
+}
+.tr-tunnel-out {
+  background: radial-gradient(circle at 85% 40%, rgba(255, 230, 190, 0.9) 0%, rgba(255, 230, 190, 0) 65%);
+  animation: tr-tunnel-out 1.2s ease-out forwards;
+}
+
+/* ——— Changement de langue : fondu ——— */
+@keyframes tr-lang-fade {
+  0% { opacity: 0.25; filter: blur(2px); }
+  100% { opacity: 1; filter: blur(0); }
+}
+.tr-lang-fade { animation: tr-lang-fade 0.35s ease both; }
+
+/* ——— Retours visuels ——— */
+@keyframes tr-pop-in {
+  0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.tr-pop-in { animation: tr-pop-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes tr-pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--tr-accent-soft); }
+  70% { box-shadow: 0 0 0 12px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+.tr-pulse { animation: tr-pulse-ring 1.8s ease-out infinite; }
+
+@keyframes tr-flash {
+  0% { background-color: var(--tr-accent-soft); }
+  100% { background-color: transparent; }
+}
+.tr-flash { animation: tr-flash 1.2s ease-out; }
+
+@keyframes tr-waves {
+  from { transform: translateX(0); }
+  to { transform: translateX(-40px); }
+}
+.tr-waves { animation: tr-waves 4s linear infinite; }
+
+/* Accessibilité : pas d'animations si l'utilisateur les a désactivées. */
+@media (prefers-reduced-motion: reduce) {
+  .tr-shake,
+  .tr-pulse,
+  .tr-waves,
+  .tr-pop-in,
+  .tr-flash,
+  .tr-lang-fade { animation: none !important; }
+  .tr-tunnel-in,
+  .tr-tunnel-out { animation-duration: 0.01ms !important; }
+}

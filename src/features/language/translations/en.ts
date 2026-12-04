@@ -36,6 +36,7 @@ export const en = {
 
   'theme.switchToLight': 'Switch to light mode',
   'theme.switchToDark': 'Switch to dark mode',
+  'theme.locked': 'Tunnel mode: the theme is locked while the train is in the tunnel',
 
   'language.switch': 'Passer en français',
 

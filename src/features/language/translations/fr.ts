@@ -33,6 +33,7 @@ export const fr: TranslationDictionary = {
 
   'theme.switchToLight': 'Passer en mode clair',
   'theme.switchToDark': 'Passer en mode sombre',
+  'theme.locked': 'Mode tunnel : thème verrouillé tant que le train est dans le tunnel',
 
   'language.switch': 'Switch to English',
 

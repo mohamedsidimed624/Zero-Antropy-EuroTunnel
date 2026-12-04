@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { STORAGE_KEYS } from '@/constants';
 import { usePersistentState } from '@/hooks/usePersistentState';
@@ -15,6 +15,8 @@ interface ThemeProviderProps {
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setTheme] = usePersistentState(STORAGE_KEYS.theme, getDefaultTheme, isTheme);
 
+  const [locked, setLocked] = useState(false);
+
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
@@ -22,12 +24,13 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
+    if (locked) return;
     setTheme(theme === 'dark' ? 'light' : 'dark');
-  }, [theme, setTheme]);
+  }, [locked, theme, setTheme]);
 
   const value = useMemo<ThemeContextValue>(
-    () => ({ theme, setTheme, toggleTheme }),
-    [theme, setTheme, toggleTheme],
+    () => ({ theme, setTheme, toggleTheme, locked, setLocked }),
+    [theme, setTheme, toggleTheme, locked],
   );
 
   return <ThemeContext value={value}>{children}</ThemeContext>;
