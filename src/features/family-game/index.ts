@@ -2,3 +2,4 @@
 export { FamilyBreakPage } from './FamilyBreakPage';
 export { FamilyGame } from './FamilyGame';
 export { FamilyGamePage } from './FamilyGamePage';
+export { TrainGamePage } from './TrainGamePage';

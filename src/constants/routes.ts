@@ -5,6 +5,7 @@ export const ROUTES = {
   familyBreak: '/family-break',
   familyMaze: '/maze',
   familyQuiz: '/quiz',
+  familyTrain: '/train',
   networkStatus: '/network-status',
 } as const;
 

@@ -50,6 +50,12 @@ export const router = createBrowserRouter([
               Component: async () => (await import('@/features/family-quiz')).FamilyQuizPage,
             },
           },
+          {
+            path: ROUTES.familyTrain,
+            lazy: {
+              Component: async () => (await import('@/features/family-game')).TrainGamePage,
+            },
+          },
           // Not lazy: the offline feature is already in the main bundle (used by the layout).
           { path: ROUTES.networkStatus, Component: NetworkStatusPage },
           { path: '*', Component: NotFoundPage },

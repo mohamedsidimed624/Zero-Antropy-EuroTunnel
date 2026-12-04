@@ -13,6 +13,7 @@ const copy = {
     mazeText: "Résolvez les labyrinthes et libérez toutes les flèches.",
     quizTitle: "Family Quiz",
     quizText: "Testez vos connaissances avec des questions interactives et aléatoires.",
+    trainText: "Pilotez la navette dans le tunnel, évitez les obstacles et répondez aux quiz.",
     play: "Jouer",
   },
   en: {
@@ -22,6 +23,7 @@ const copy = {
     mazeText: "Solve the mazes and free every arrow.",
     quizTitle: "Family Quiz",
     quizText: "Test your knowledge with random, interactive questions.",
+    trainText: "Drive the shuttle through the tunnel, dodge obstacles and answer quizzes (in French).",
     play: "Play",
   },
 };
@@ -68,6 +70,23 @@ export function FamilyBreakPage() {
           <button
             type="button"
             onClick={() => void navigate(ROUTES.familyQuiz)}
+          >
+            {text.play}
+          </button>
+        </div>
+
+        {/* JEU 3 : jeu du train */}
+
+        <div className="family-card">
+          <div className="family-icon" aria-hidden="true">🚄</div>
+
+          <h2>Shuttle Rush</h2>
+
+          <p>{text.trainText}</p>
+
+          <button
+            type="button"
+            onClick={() => void navigate(ROUTES.familyTrain)}
           >
             {text.play}
           </button>
