@@ -118,7 +118,7 @@ function showHint() {
             className="fg-title text-4xl font-bold tracking-tight sm:text-6xl"
             id={title}
           >
-            Tunnel Maze
+            {language === "fr" ? "Jeu des flèches" : "Arrow puzzle"}
           </h1>
 
           <p className="fg-muted mt-2 text-sm">

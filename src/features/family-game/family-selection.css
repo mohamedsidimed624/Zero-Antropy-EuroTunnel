@@ -1,0 +1,83 @@
+.family-selection {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 30px;
+}
+
+.family-selection h1 {
+  font-size: 38px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.family-selection > p {
+  color: #94a3b8;
+  margin-bottom: 35px;
+}
+
+.family-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.family-card {
+  background: #102733;
+  color: #ffffff;
+  border: 1px solid #294655;
+  border-radius: 24px;
+  padding: 35px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.family-card:hover {
+  transform: translateY(-6px);
+  border-color: #50e3d5;
+  box-shadow: 0 10px 30px #00000030;
+}
+
+.family-icon {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.family-card h2 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.family-card p {
+  color: #b5cbd8;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  min-height: 60px;
+}
+
+.family-card button {
+  background: #50e3d5;
+  color: #102733;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 30px;
+  width: 100%;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.family-card button:hover {
+  background: #8af5e9;
+}
+
+@media (max-width: 768px) {
+  .family-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .family-selection {
+    padding: 15px;
+  }
+}

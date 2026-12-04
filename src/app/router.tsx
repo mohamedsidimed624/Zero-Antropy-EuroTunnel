@@ -31,10 +31,23 @@ export const router = createBrowserRouter([
               Component: async () => (await import('@/features/traversal')).TraversalPage,
             },
           },
+          // Family break: the activity chooser, then one page per game.
           {
             path: ROUTES.familyBreak,
             lazy: {
+              Component: async () => (await import('@/features/family-game')).FamilyBreakPage,
+            },
+          },
+          {
+            path: ROUTES.familyMaze,
+            lazy: {
               Component: async () => (await import('@/features/family-game')).FamilyGamePage,
+            },
+          },
+          {
+            path: ROUTES.familyQuiz,
+            lazy: {
+              Component: async () => (await import('@/features/family-quiz')).FamilyQuizPage,
             },
           },
           // Not lazy: the offline feature is already in the main bundle (used by the layout).

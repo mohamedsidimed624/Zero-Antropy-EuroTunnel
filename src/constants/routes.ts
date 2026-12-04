@@ -3,6 +3,8 @@ export const ROUTES = {
   home: '/',
   traversal: '/traversal',
   familyBreak: '/family-break',
+  familyMaze: '/maze',
+  familyQuiz: '/quiz',
   networkStatus: '/network-status',
 } as const;
 

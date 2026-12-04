@@ -7,7 +7,7 @@ import { useLanguage } from '@/features/language';
 
 import { FamilyGame } from './FamilyGame';
 
-/** Route adapter (/family-break): wires the app language, theme and navigation into the game's props. */
+/** Route adapter (/maze): wires the app language, theme and navigation into the game's props. */
 export function FamilyGamePage() {
   const { language } = useLanguage();
   const { theme } = useTheme();
