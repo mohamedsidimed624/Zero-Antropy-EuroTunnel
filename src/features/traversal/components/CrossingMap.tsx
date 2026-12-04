@@ -20,7 +20,7 @@ const CAR_LENGTH = 30; // distance entre deux voitures, en unités du dessin
  */
 export function pointOnRoute(p: number): { x: number; y: number } {
   if (p <= TUNNEL_START) {
-    return { x: 70 + (p / TUNNEL_START) * (PORTAL_FR_X - 70), y: SURFACE_Y };
+    return { x: 95 + (p / TUNNEL_START) * (PORTAL_FR_X - 95), y: SURFACE_Y };
   }
   if (p >= TUNNEL_END) {
     return { x: PORTAL_UK_X + ((p - TUNNEL_END) / (1 - TUNNEL_END)) * (770 - PORTAL_UK_X), y: SURFACE_Y };
@@ -96,8 +96,8 @@ export function CrossingMap() {
           <path
             className="tr-waves"
             d={Array.from({ length: 13 }, (_, i) => `M${180 + i * 40} 116 q10 -5 20 0 t20 0`).join(' ')}
-            stroke="#ffffff"
-            strokeOpacity="0.55"
+            stroke="var(--tr-surface)"
+            strokeOpacity="0.7"
             strokeWidth="2"
             fill="none"
           />
@@ -129,7 +129,8 @@ export function CrossingMap() {
 
         {/* Étapes */}
         {stages.map((s, i) => {
-          if (s.type === 'frenchReturn') return null;
+          // Pas de point pour la pause familiale (même endroit que l'entrée) ni pour le retour (même endroit que le départ).
+          if (s.type === 'frenchReturn' || s.type === 'familyBreak') return null;
           const p = pointOnRoute(s.mapPosition);
           const done = i <= currentIndex;
           return (

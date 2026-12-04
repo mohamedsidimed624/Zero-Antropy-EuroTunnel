@@ -22,9 +22,9 @@ function ExperienceLayout({ activities, onActivitySelect, showControls }: Traver
   return (
     <AppShell
       nav={[
+        ...(showControls === false ? [] : [{ href: '#controls', label: t('nav.controls') }]),
         { href: '#dashboard', label: t('nav.dashboard') },
         { href: '#timeline', label: t('nav.timeline') },
-        ...(showControls === false ? [] : [{ href: '#controls', label: t('nav.controls') }]),
       ]}
       headerStatus={<span className="hidden sm:block"><StatusBadge /></span>}
       overlay={
