@@ -18,8 +18,11 @@ export interface TunnelActivity {
   kind: 'game' | 'quiz';
   title: LocalizedText;
   description: LocalizedText;
-  /** Le jeu ou le quiz lui-même. Absent = emplacement réservé affiché. */
-  content?: ReactNode;
+  /**
+   * Le jeu ou le quiz lui-même. Absent = emplacement réservé affiché.
+   * Sous forme de fonction, il reçoit `close` pour revenir au choix des activités.
+   */
+  content?: ReactNode | ((close: () => void) => ReactNode);
 }
 
 /** Les 3 emplacements par défaut : à remplacer par les vrais jeux et le quiz. */

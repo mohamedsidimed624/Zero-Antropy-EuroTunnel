@@ -18,7 +18,8 @@ export interface ActivityPickerProps {
  * Propose les activités dès que le train entre dans le tunnel.
  * - Entrée dans le tunnel : le choix apparaît (2 jeux + 1 quiz).
  * - L'utilisateur choisit : l'activité s'affiche à la place du choix.
- * - Sortie du tunnel : le panneau disparaît ; il sera reproposé au prochain passage.
+ * - Sortie du tunnel : le choix disparaît, mais une activité en cours reste ouverte jusqu'à ce
+ *   que la famille la ferme (la traversée simulée ne laisse que quelques secondes sous la mer).
  */
 export function ActivityPicker({ activities = DEFAULT_ACTIVITIES, onSelect }: ActivityPickerProps) {
   const { t, language } = useTraversalText();
@@ -26,18 +27,20 @@ export function ActivityPicker({ activities = DEFAULT_ACTIVITIES, onSelect }: Ac
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dismissed, setDismissed] = useState(false);
 
-  // Nouveau passage dans le tunnel : on repropose le choix depuis le début.
+  // Nouveau passage dans le tunnel : on repropose le choix, sauf si une activité est encore ouverte.
   // (Ajustement pendant le rendu : recommandé par React plutôt qu'un effet.)
   const [wasInTunnel, setWasInTunnel] = useState(trainInTunnel);
   if (wasInTunnel !== trainInTunnel) {
     setWasInTunnel(trainInTunnel);
     if (trainInTunnel) {
-      setSelectedId(null);
+      if (dismissed) setSelectedId(null);
       setDismissed(false);
     }
   }
 
-  if (!trainInTunnel) return null;
+  const selected = activities.find((a) => a.id === selectedId) ?? null;
+
+  if (!trainInTunnel && (!selected || dismissed)) return null;
 
   if (dismissed) {
     return (
@@ -49,11 +52,13 @@ export function ActivityPicker({ activities = DEFAULT_ACTIVITIES, onSelect }: Ac
     );
   }
 
-  const selected = activities.find((a) => a.id === selectedId) ?? null;
-
   // ——— Une activité est choisie : on l'affiche ———
   if (selected) {
     const name = localize(selected.title, language);
+    const content =
+      typeof selected.content === 'function'
+        ? selected.content(() => setSelectedId(null))
+        : selected.content;
     return (
       <Card
         title={name}
@@ -70,7 +75,7 @@ export function ActivityPicker({ activities = DEFAULT_ACTIVITIES, onSelect }: Ac
           </div>
         }
       >
-        {selected.content ?? (
+        {content ?? (
           <div className="flex min-h-40 items-center justify-center rounded-xl border-2 border-dashed border-[color:var(--tr-border)] p-6 text-center text-sm text-[color:var(--tr-muted)]">
             {t('activities.placeholder', { name })}
           </div>
