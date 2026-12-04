@@ -1,4 +1,5 @@
 import type { Language } from './language';
+import type { Theme } from './theme';
 
 /**
  * Props of the family game entry component (`FamilyGame` from `@/features/family-game`).
@@ -10,4 +11,6 @@ import type { Language } from './language';
 export interface FamilyGameProps {
   language: Language;
   onExit: () => void;
+  /** Optional: without it the game follows the markers of the page around it. */
+  theme?: Theme;
 }

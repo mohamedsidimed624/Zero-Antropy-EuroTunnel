@@ -7,10 +7,6 @@ interface AppProvidersProps {
   children: ReactNode;
 }
 
-/**
- * Every app-wide provider, in one place. Keep this list short: prefer local state
- * or feature-level hooks (e.g. useNetworkStatus needs no provider).
- */
 export function AppProviders({ children }: AppProvidersProps) {
   return (
     <ThemeProvider>
