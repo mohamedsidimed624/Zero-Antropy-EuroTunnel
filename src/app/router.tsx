@@ -1,3 +1,6 @@
+
+import { FamilyBreakPage } from "../features/family-game/FamilyBreakPage";
+import { FamilyQuiz } from "@/features/language/family-quiz/FamilyQuiz";
 import { createBrowserRouter } from 'react-router';
 
 import { AppLayout } from '@/components/layout';
@@ -23,7 +26,21 @@ export const router = createBrowserRouter([
         // Page errors are rendered inside the layout, so the header stays usable.
         ErrorBoundary: RouteErrorPage,
         children: [
+          {
+  path: ROUTES.familyBreak,
+  Component: FamilyBreakPage,
+},
           { index: true, Component: HomePage },
+          {
+  path: "quiz",
+  element: (
+    <FamilyQuiz
+      language="fr"
+      theme="dark"
+      onExit={() => window.location.assign("/")}
+    />
+  ),
+},
           {
             path: ROUTES.traversal,
             lazy: {
@@ -31,11 +48,25 @@ export const router = createBrowserRouter([
             },
           },
           {
-            path: ROUTES.familyBreak,
-            lazy: {
-              Component: async () => (await import('@/features/family-game')).FamilyGamePage,
-            },
-          },
+ path: "maze",
+  lazy: {
+    Component: async () => {
+      const { FamilyGame } = await import(
+        "../features/family-game/index"
+      );
+
+      return function FamilyGamePage() {
+        return (
+          <FamilyGame
+            language="fr"
+            theme="dark"
+            onExit={() => window.location.assign("/")}
+          />
+        );
+      };
+    },
+  },
+},
           { path: '*', Component: NotFoundPage },
         ],
       },
