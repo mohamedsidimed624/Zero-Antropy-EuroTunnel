@@ -16,7 +16,7 @@ export const CAR_LENGTH = 30; // distance entre deux voitures, en unités du des
  */
 export function pointOnRoute(p: number): { x: number; y: number } {
   if (p <= TUNNEL_START) {
-    return { x: 70 + (p / TUNNEL_START) * (PORTAL_FR_X - 70), y: SURFACE_Y };
+    return { x: 95 + (p / TUNNEL_START) * (PORTAL_FR_X - 95), y: SURFACE_Y };
   }
   if (p >= TUNNEL_END) {
     return { x: PORTAL_UK_X + ((p - TUNNEL_END) / (1 - TUNNEL_END)) * (770 - PORTAL_UK_X), y: SURFACE_Y };

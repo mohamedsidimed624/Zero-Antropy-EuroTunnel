@@ -28,9 +28,9 @@ function ExperienceLayout({ showControls = true, ...dashboard }: TraversalExperi
   // Changement de langue : bref fondu du contenu, sans le remonter.
   const fadeRef = useReplayAnimation<HTMLDivElement>('tr-lang-fade', language, 400);
   const sections = [
+    ...(showControls ? [{ href: '#controls', label: t('nav.controls') }] : []),
     { href: '#dashboard', label: t('nav.dashboard') },
     { href: '#timeline', label: t('nav.timeline') },
-    ...(showControls ? [{ href: '#controls', label: t('nav.controls') }] : []),
   ];
 
   return (

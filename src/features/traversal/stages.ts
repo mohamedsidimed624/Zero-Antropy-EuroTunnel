@@ -78,8 +78,8 @@ const stage = (type: TraversalEventType, mapPosition: number, legSeconds: number
 export const STAGES: readonly StageDefinition[] = [
   stage('departure', 0.02, 150), // départ du terminal, 2 min 30 jusqu'aux remous
   stage('turbulence', 0.08, 90), // remous avant le portail, 1 min 30
-  stage('enterTunnel', TUNNEL_START, 1020), // portail France, 17 min jusqu'au milieu
-  stage('familyBreak', 0.5, 1020), // milieu du tunnel, 17 min jusqu'au portail UK
+  stage('enterTunnel', TUNNEL_START, 10), // portail France
+  stage('familyBreak', TUNNEL_START + 0.002, 2030), // pause familiale proposée dès l'entrée, puis 34 min jusqu'au portail UK
   stage('exitTunnel', TUNNEL_END, 240), // portail UK, 4 min jusqu'au contrôle
   stage('ukCheck', 0.96, 2100), // contrôle à Folkestone, puis 35 min de retour
   stage('frenchReturn', 0.02, 0), // de retour au terminal français

@@ -66,8 +66,8 @@ export function CrossingMap() {
           <path
             className="tr-waves"
             d={Array.from({ length: 13 }, (_, i) => `M${180 + i * 40} 116 q10 -5 20 0 t20 0`).join(' ')}
-            stroke="#ffffff"
-            strokeOpacity="0.55"
+            stroke="var(--tr-surface)"
+            strokeOpacity="0.7"
             strokeWidth="2"
             fill="none"
           />
@@ -99,7 +99,8 @@ export function CrossingMap() {
 
         {/* Étapes */}
         {stages.map((s, i) => {
-          if (s.type === 'frenchReturn') return null;
+          // Pas de point pour la pause familiale (même endroit que l'entrée) ni pour le retour (même endroit que le départ).
+          if (s.type === 'frenchReturn' || s.type === 'familyBreak') return null;
           const p = pointOnRoute(s.mapPosition);
           const done = i <= currentIndex;
           return (

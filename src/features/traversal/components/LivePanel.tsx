@@ -41,8 +41,8 @@ export function LivePanel() {
       title={t('live.title')}
       icon={
         <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-          {live.moving && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--tr-danger)] opacity-60" />}
-          <span className={cn('relative inline-flex h-2.5 w-2.5 rounded-full', live.moving ? 'bg-[var(--tr-danger)]' : 'bg-[var(--tr-muted)]')} />
+          {live.moving && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--tr-accent)] opacity-40" />}
+          <span className={cn('relative inline-flex h-2.5 w-2.5 rounded-full', live.moving ? 'bg-[var(--tr-accent)]' : 'bg-[var(--tr-muted)]')} />
         </span>
       }
       actions={<span className="text-xs font-medium text-[color:var(--tr-muted)]">{stateLabel}</span>}

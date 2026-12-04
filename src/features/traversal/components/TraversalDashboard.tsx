@@ -43,6 +43,8 @@ export function TraversalDashboard({
 
   return (
     <div ref={shakeRef} id="dashboard" className="scroll-mt-24 space-y-5">
+      {/* Simulation en haut : accessible tout de suite */}
+      {showControls && <SimulationControls />}
       <CrossingMap />
       {breakOpen && <FamilyBreakPanel onClose={closeBreak}>{familyBreak?.(closeBreak)}</FamilyBreakPanel>}
       <ActivityPicker activities={activities} onSelect={onActivitySelect} />
@@ -56,7 +58,6 @@ export function TraversalDashboard({
           <Timeline />
         </div>
       </div>
-      {showControls && <SimulationControls />}
     </div>
   );
 }
