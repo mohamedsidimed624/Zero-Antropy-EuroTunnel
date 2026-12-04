@@ -1,0 +1,45 @@
+/* Home page identity. System fonts and CSS only: nothing to download, works offline. */
+.home-display {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+h1.home-display,
+h2.home-display {
+  line-height: 1.08;
+}
+
+.home-brass {
+  color: #8a5a12;
+}
+
+.dark .home-brass {
+  color: #e8bb6e;
+}
+
+.home-hero {
+  background:
+    radial-gradient(ellipse 60% 55% at 78% 48%, rgb(56 130 220 / 0.28), transparent 70%),
+    linear-gradient(165deg, #0b1b33 0%, #050d1a 70%);
+}
+
+.home-ring {
+  animation: home-ring 5s ease-in-out infinite;
+}
+
+.home-rise {
+  animation: home-rise 0.7s ease-out both;
+}
+
+@keyframes home-ring {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
