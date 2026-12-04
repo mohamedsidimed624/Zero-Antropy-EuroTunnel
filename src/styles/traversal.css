@@ -1,5 +1,6 @@
 /*
- * Thèmes et animations de la traversée. Importé par TraversalExperience.
+ * Thèmes et animations de la traversée.
+ * Importé par TraversalExperience.
  * data-theme suit le thème de l'application : sombre = 'tunnel', clair = 'day'.
  *
  * Les couleurs sont des variables CSS, utilisées dans les classes Tailwind
@@ -8,28 +9,29 @@
  */
 
 .tr-root {
-  --tr-bg: #f6f4f1;
-  --tr-bg-glow: rgba(91, 75, 255, 0.1);
+  /* Interface normale : fond blanc, éléments en bleu nuit */
+  --tr-bg: #fbfaf8;
+  --tr-bg-glow: rgba(15, 29, 58, 0.035);
   --tr-surface: #ffffff;
-  --tr-surface-2: #f8f6fb;
-  --tr-border: #e6e3ef;
-  --tr-text: #0e0e1a;
-  --tr-muted: #5d6075;
-  --tr-accent: #5b4bff;
+  --tr-surface-2: #f5f6f9;
+  --tr-border: #e5e8ee;
+  --tr-text: #0f1d3a;
+  --tr-muted: #5f6b84;
+  --tr-accent: #0f1d3a;
   --tr-accent-contrast: #ffffff;
-  --tr-accent-soft: rgba(91, 75, 255, 0.1);
-  --tr-success: #12946b;
-  --tr-warning: #c2620a;
-  --tr-danger: #ff4f8b;
-  --tr-sea: #8fd3ff;
-  --tr-sea-2: #4c9fe0;
-  --tr-land-fr: #e3ecd6;
-  --tr-land-uk: #f1ede6;
-  --tr-tunnel: #5b4bff;
-  --tr-shadow: 0 1px 2px rgba(14, 14, 26, 0.05), 0 8px 24px rgba(60, 50, 120, 0.08);
+  --tr-accent-soft: rgba(15, 29, 58, 0.07);
+  --tr-success: #2f6b55;
+  --tr-warning: #8a6a2f;
+  --tr-danger: #b4485a;
+  --tr-sea: #2a4b8f;
+  --tr-sea-2: #0f1d3a;
+  --tr-land-fr: #eef0f5;
+  --tr-land-uk: #eef0f5;
+  --tr-tunnel: #0f1d3a;
+  --tr-shadow: 0 1px 2px rgba(15, 29, 58, 0.05), 0 14px 36px rgba(15, 29, 58, 0.07);
 
   background:
-    radial-gradient(1200px 500px at 10% -10%, var(--tr-bg-glow), transparent 60%),
+    radial-gradient(1200px 520px at 50% -12%, var(--tr-bg-glow), transparent 65%),
     var(--tr-bg);
   color: var(--tr-text);
   transition:
@@ -37,31 +39,31 @@
     color 0.8s ease;
 }
 
-/* Mode tunnel : sombre, éclairage cyan. */
+/* Tunnel : mode sombre doux (gris anthracite). */
 .tr-root[data-theme='tunnel'] {
-  --tr-bg: #05040b;
-  --tr-bg-glow: rgba(79, 227, 255, 0.08);
-  --tr-surface: #110f22;
-  --tr-surface-2: #1a1733;
-  --tr-border: #2a2650;
-  --tr-text: #f2f1ff;
-  --tr-muted: #a09dc2;
-  --tr-accent: #4fe3ff;
-  --tr-accent-contrast: #031219;
-  --tr-accent-soft: rgba(79, 227, 255, 0.13);
-  --tr-success: #4ade80;
-  --tr-warning: #fbbf24;
-  --tr-danger: #ff4fd8;
-  --tr-sea: #0d1d3f;
-  --tr-sea-2: #070e24;
-  --tr-land-fr: #15132a;
-  --tr-land-uk: #1c1a36;
-  --tr-tunnel: #4fe3ff;
-  --tr-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.5);
+  --tr-bg: #17191e;
+  --tr-bg-glow: rgba(255, 255, 255, 0.03);
+  --tr-surface: #20232a;
+  --tr-surface-2: #282c34;
+  --tr-border: #363b45;
+  --tr-text: #eceef2;
+  --tr-muted: #a3a9b6;
+  --tr-accent: #ffffff;
+  --tr-accent-contrast: #17191e;
+  --tr-accent-soft: rgba(255, 255, 255, 0.08);
+  --tr-success: #8fd1b3;
+  --tr-warning: #e6c98f;
+  --tr-danger: #f0a3b0;
+  --tr-sea: #2c3a55;
+  --tr-sea-2: #1f283b;
+  --tr-land-fr: #262a31;
+  --tr-land-uk: #292d35;
+  --tr-tunnel: #ffffff;
+  --tr-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px rgba(0, 0, 0, 0.3);
 }
 
-/* Le mini-jeu embarqué garde ses propres transitions. */
 .tr-root,
+/* Le mini-jeu embarqué garde ses propres transitions. */
 .tr-root *:not(.family-game, .family-game *) {
   transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow;
   transition-duration: 0.6s;
@@ -97,7 +99,7 @@
 }
 .tr-tunnel-in {
   /* Voile sombre semi-transparent : on continue de voir le train pendant l'entrée. */
-  background: radial-gradient(circle at 20% 50%, rgba(26, 23, 51, 0.35) 0%, rgba(5, 4, 11, 0.6) 70%);
+  background: radial-gradient(circle at 20% 50%, rgba(23, 25, 30, 0.3) 0%, rgba(23, 25, 30, 0.55) 70%);
   animation: tr-tunnel-in 1.1s ease-in-out forwards;
 }
 .tr-tunnel-out {
@@ -106,11 +108,21 @@
 }
 
 /* ——— Changement de langue : fondu ——— */
+/* Changement de langue : bref fondu (classe posée par useReplayAnimation). */
 @keyframes tr-lang-fade {
   0% { opacity: 0.25; filter: blur(2px); }
   100% { opacity: 1; filter: blur(0); }
 }
 .tr-lang-fade { animation: tr-lang-fade 0.35s ease both; }
+
+.tr-lang {
+  transition: opacity 0.18s ease, filter 0.18s ease, transform 0.18s ease;
+}
+.tr-lang[data-switching='true'] {
+  opacity: 0.25;
+  filter: blur(2px);
+  transform: translateY(2px);
+}
 
 /* ——— Retours visuels ——— */
 @keyframes tr-pop-in {

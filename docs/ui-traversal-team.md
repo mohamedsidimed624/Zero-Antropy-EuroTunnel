@@ -13,7 +13,7 @@ L'interface est la page `/traversal` de l'application principale (`src/app/route
   pendant le voyage.
 - **Pause familiale** : le panneau s'ouvre à l'événement `familyBreak` et reste ouvert jusqu'à ce
   qu'on le ferme. Son contenu est passé par la propriété `familyBreak` de `TraversalExperience`.
-- **Styles** : `features/traversal/traversal.css`, importé par `TraversalExperience`.
+- **Styles** : `src/styles/traversal.css`, importé par `TraversalExperience`.
 
 | Prop | Rôle | Défaut |
 |---|---|---|

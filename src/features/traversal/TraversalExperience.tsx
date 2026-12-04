@@ -11,7 +11,7 @@ import { useReplayAnimation } from './hooks/useReplayAnimation';
 import { useTraversalText } from './hooks/useTraversalText';
 import { TraversalProvider } from './TraversalProvider';
 
-import './traversal.css';
+import '@/styles/traversal.css';
 
 export interface TraversalExperienceProps {
   /** Jeux et quiz proposés dès l'entrée dans le tunnel. */
