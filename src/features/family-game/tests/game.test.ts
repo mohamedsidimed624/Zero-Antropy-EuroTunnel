@@ -21,8 +21,9 @@ function solve(level: number): Run {
 }
 
 describe('family game logic', () => {
-  // Solving all the grids takes a few seconds, close to the default 5 s limit on a busy machine.
-  it('can solve every level', { timeout: 30_000 }, () => {
+  // Generating and solving the 20 grids is pure CPU work: a few seconds on an idle machine,
+  // more than 30 s on a loaded one.
+  it('can solve every level', { timeout: 120_000 }, () => {
     levels.forEach((level, index) => {
       const run = solve(index);
 

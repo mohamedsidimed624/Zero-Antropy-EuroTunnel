@@ -50,11 +50,11 @@ export function TraversalDashboard({
       <ActivityPicker activities={activities} onSelect={onActivitySelect} />
       <LivePanel />
       <div className="grid gap-5 lg:grid-cols-5">
-        <div className="space-y-5 lg:col-span-2">
+        <div className="min-w-0 space-y-5 lg:col-span-2">
           <StatusPanel />
           <EventLog />
         </div>
-        <div className="lg:col-span-3">
+        <div className="min-w-0 lg:col-span-3">
           <Timeline />
         </div>
       </div>
