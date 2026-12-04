@@ -1,14 +1,10 @@
-import { AccessSection, CollectionsSection, HeroSection, JourneySection } from '@/features/home';
-
-const MUSEUM_SECTION_ID = 'museum';
+import { AccessCards, EntryHero } from '@/features/home';
 
 export function HomePage() {
   return (
-    <div className="space-y-20 sm:space-y-28">
-      <HeroSection museumId={MUSEUM_SECTION_ID} />
-      <CollectionsSection id={MUSEUM_SECTION_ID} />
-      <JourneySection />
-      <AccessSection />
+    <div className="space-y-5">
+      <EntryHero />
+      <AccessCards />
     </div>
   );
 }

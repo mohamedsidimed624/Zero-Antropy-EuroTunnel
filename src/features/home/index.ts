@@ -1,8 +1,5 @@
-// Public API of the home page feature.
+// Public API of the home page feature (entry page of the Getlink module).
 import './home.css';
 
-export { AccessSection } from './components/AccessSection';
-export { CollectionsSection } from './components/CollectionsSection';
-export { HeroSection } from './components/HeroSection';
-export { HomeFooter } from './components/HomeFooter';
-export { JourneySection } from './components/JourneySection';
+export { AccessCards } from './components/AccessCards';
+export { EntryHero } from './components/EntryHero';

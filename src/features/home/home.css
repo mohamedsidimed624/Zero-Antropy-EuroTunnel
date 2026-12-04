@@ -1,30 +1,22 @@
-/* Home page identity. System fonts and CSS only: nothing to download, works offline. */
-.home-display {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
-  letter-spacing: -0.01em;
-}
-
-h1.home-display,
-h2.home-display {
-  line-height: 1.08;
-}
-
-.home-brass {
-  color: #8a5a12;
-}
-
-.dark .home-brass {
-  color: #e8bb6e;
-}
-
+/* Getlink entry page. CSS and inline SVG only: nothing to download, works offline. */
 .home-hero {
   background:
-    radial-gradient(ellipse 60% 55% at 78% 48%, rgb(56 130 220 / 0.28), transparent 70%),
-    linear-gradient(165deg, #0b1b33 0%, #050d1a 70%);
+    radial-gradient(ellipse 60% 70% at 80% 45%, rgb(56 130 220 / 0.3), transparent 70%),
+    linear-gradient(165deg, #0b1b33 0%, #050d1a 75%);
 }
 
 .home-ring {
-  animation: home-ring 5s ease-in-out infinite;
+  animation: home-ring 4s ease-in-out infinite;
+}
+
+.home-train {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: home-train 6s ease-in-out infinite;
+}
+
+.home-shuttle {
+  animation: home-shuttle 9s ease-in-out infinite alternate;
 }
 
 .home-rise {
@@ -33,7 +25,19 @@ h2.home-display {
 
 @keyframes home-ring {
   50% {
-    opacity: 0.25;
+    opacity: 0.3;
+  }
+}
+
+@keyframes home-train {
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes home-shuttle {
+  to {
+    transform: translateX(100%);
   }
 }
 

@@ -1,5 +1,6 @@
-import { Outlet, ScrollRestoration } from 'react-router';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 
+import { MUSEUM_INTEGRATION, ROUTES } from '@/constants';
 import { useLanguage } from '@/features/language';
 import { PwaStatusToast } from '@/features/offline';
 
@@ -9,6 +10,9 @@ import { Header } from './Header';
 /** Shell rendered around every page: header, main content, footer and PWA notifications. */
 export function AppLayout() {
   const { t } = useLanguage();
+  const { pathname } = useLocation();
+  // Only the home page can drop it: the other pages need it to navigate.
+  const showHeader = !(MUSEUM_INTEGRATION.hideHeader && pathname === ROUTES.home);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -18,7 +22,7 @@ export function AppLayout() {
       >
         {t('a11y.skipToContent')}
       </a>
-      <Header />
+      {showHeader && <Header />}
       <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:py-12">
         <Outlet />
       </main>
